@@ -1,7 +1,7 @@
 {
-  "app": "2.12.0",
+  "app": "2.13.0",
   "notes": [
-    "Novos documentos: Clark vol. 1; no computador, escolha a pasta do concurso na aba Biblioteca para abrir os PDFs",
+    "Novos documentos: Download da biblioteca no celular com escolha (só texto, páginas ou tudo), link de configuração por ?cfg e tela ligada durante o download",
     "O GitHub agora guarda a biblioteca completa (páginas ilustradas e PDFs)"
   ]
 }
