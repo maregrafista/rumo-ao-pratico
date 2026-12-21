@@ -1,7 +1,7 @@
 {
-  "app": "2.15.0",
+  "app": "2.16.0",
   "notes": [
-    "Novos documentos: PDFs abrem no celular sem baixar tudo; página de instalação no iPhone (instalar.html)",
+    "Novos documentos: Consultar PDF original em aulas, documentos e fontes",
     "O GitHub agora guarda a biblioteca completa (páginas ilustradas e PDFs)"
   ]
 }
