@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Instalar o Rumo ao Prático</title><meta name="theme-color" content="#0B6E7A">
+<link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{--bg:#E8EFF4;--card:#fff;--ink:#0B2239;--ink2:#4B6277;--line:#D3DEE6;--ac:#0B6E7A}
+@media(prefers-color-scheme:dark){:root{--bg:#07141F;--card:#0E2234;--ink:#E7EFF6;--ink2:#9DB3C6;--line:#1F3A52;--ac:#4FC0CC}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px 40px}
+main{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1{font-size:26px;margin:8px 0 0}h2{font-size:18px;margin:0 0 8px}p{margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;background:var(--ac);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:16px;width:100%;cursor:pointer}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+ol{margin:0;padding-left:22px}li{margin:6px 0}code,.url{font:600 14px ui-monospace,monospace;background:var(--bg);padding:2px 6px;border-radius:6px;word-break:break-all}
+input{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px;margin:6px 0}
+.n{color:var(--ink2);font-size:14px}.on{border-color:var(--ac)}
+img.ic{width:72px;height:72px;border-radius:16px}
+</style></head><body><main>
+<img class="ic" src="icons/apple-touch-icon.png" alt="">
+<h1>Rumo ao Prático</h1><p class="n">Instale o app no celular para usar com ícone e sem internet.</p>
+<a class="btn" id="open" href="./">Abrir o app</a>
+<section class="card" id="ios"><h2>iPhone e iPad (Safari)</h2><ol>
+<li>Abra esta página no <b>Safari</b> (não funciona em outros navegadores do iPhone).</li>
+<li>Toque no botão <b>Compartilhar</b> (quadrado com seta para cima, na barra de baixo).</li>
+<li>Role e toque em <b>Adicionar à Tela de Início</b>.</li>
+<li>Toque em <b>Adicionar</b>. O ícone aparece na tela.</li>
+<li>Abra o app <b>pelo ícone</b>, toque em <b>Atualizar</b>, digite a senha da biblioteca e escolha o que baixar.</li></ol>
+<p class="n" style="margin-top:10px">O ícone guarda os dados separados do Safari: baixe a biblioteca dentro do app instalado.</p></section>
+<section class="card" id="and"><h2>Android (Chrome)</h2><ol><li>Abra o app no Chrome.</li><li>Toque nos três pontos e em <b>Instalar app</b>.</li><li>Abra pelo ícone, toque em <b>Atualizar</b> e baixe a biblioteca.</li></ol></section>
+<section class="card" id="pc"><h2>Computador (Chrome ou Edge)</h2><p>Abra o app, clique no ícone de instalar na barra de endereço. Na aba Biblioteca, use <b>Pasta no computador</b> para abrir os PDFs da pasta do concurso.</p></section>
+<section class="card"><h2>Link de configuração (opcional)</h2><p class="n">Digite a senha da biblioteca para gerar um link que já abre o app configurado. O link contém a senha: guarde só para você.</p>
+<input id="pw" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Senha da biblioteca">
+<button class="btn g" id="gen">Gerar o link</button><p class="url" id="out" style="margin-top:8px;display:none"></p>
+<button class="btn" id="cp" style="display:none;margin-top:8px">Copiar o link</button></section>
+<p class="n">Endereço do app: <span class="url" id="u"></span></p>
+</main><script>
+var base=location.href.replace(/[^\/]*$/,'');document.getElementById('u').textContent=base;document.getElementById('open').href=base;
+var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+var st=window.navigator.standalone||matchMedia('(display-mode:standalone)').matches;
+if(ios)document.getElementById('ios').classList.add('on');else if(and)document.getElementById('and').classList.add('on');else document.getElementById('pc').classList.add('on');
+if(st){var m=document.createElement('p');m.className='n';m.textContent='O app já está instalado neste aparelho.';document.getElementById('open').after(m)}
+function b64u(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+var link='';document.getElementById('gen').onclick=function(){var p=document.getElementById('pw').value.trim();if(!p)return;link=base+'?cfg='+b64u(JSON.stringify({p:p,i:false,f:false}));var o=document.getElementById('out');o.textContent=link;o.style.display='block';document.getElementById('cp').style.display='flex'};
+document.getElementById('cp').onclick=function(){if(navigator.share){navigator.share({title:'Rumo ao Prático',url:link}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(link)}};
+</script></body></html>
